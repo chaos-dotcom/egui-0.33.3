@@ -93,7 +93,14 @@ pub fn update_accesskit_for_text_widget(
             builder.set_character_lengths(character_lengths);
             builder.set_character_positions(character_positions);
             builder.set_character_widths(character_widths);
-            builder.set_word_lengths(word_lengths);
+            // Convert word lengths to start indices for AccessKit
+            let mut word_starts = Vec::<u32>::with_capacity(word_lengths.len());
+            let mut start: u32 = 0;
+            for &len in &word_lengths {
+                word_starts.push(start);
+                start += len as u32;
+            }
+            builder.set_word_starts(word_starts);
         });
     }
 }
